@@ -1,26 +1,162 @@
 @import "tailwindcss";
 
+/*
+  SILLAGE — design tokens
+  A warm apothecary palette: bone paper, espresso ink, a single amber-ochre accent.
+  Deliberately avoids the black + gold perfume cliché.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bone: #f3eee3;
+  --bone-deep: #ebe4d5;
+  --paper: #faf7f0;
+  --ink: #17130d;
+  --ink-soft: #4a4136;
+  --muted: #8c8272;
+  --ochre: #a9753f;
+  --ochre-deep: #7c5324;
+  --clay: #9c5f4a;
+  --line: rgba(23, 19, 13, 0.14);
+  --line-soft: rgba(23, 19, 13, 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bone: var(--bone);
+  --color-bone-deep: var(--bone-deep);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-ochre: var(--ochre);
+  --color-ochre-deep: var(--ochre-deep);
+  --color-clay: var(--clay);
+  --color-line: var(--line);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-instrument);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bone);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Editorial small-caps label */
+.eyebrow {
+  font-family: var(--font-sans), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Display serif with optical + soft axes for character */
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 40, "WONK" 0, "opsz" 144;
+}
+
+.index-num {
+  font-family: var(--font-display), serif;
+  font-variation-settings: "opsz" 144;
+  font-feature-settings: "tnum";
+}
+
+/* Thin hairline rule used throughout */
+.rule {
+  height: 1px;
+  background: var(--line);
+}
+
+/* Link underline reveal */
+.link-reveal {
+  position: relative;
+  display: inline-block;
+}
+.link-reveal::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-reveal:hover::after {
+  transform: scaleX(1);
+}
+
+/* Accord orb — a soft, breathing gradient sphere keyed to a fragrance color */
+.orb {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55), transparent 42%),
+    radial-gradient(circle at 68% 78%, var(--orb-shadow, rgba(0, 0, 0, 0.25)), transparent 55%),
+    radial-gradient(circle at 50% 50%, var(--orb-color, #c89b5a), var(--orb-color-2, #8a6a34));
+  box-shadow:
+    inset 0 0 40px rgba(255, 255, 255, 0.12),
+    inset 0 -20px 50px rgba(0, 0, 0, 0.22);
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.015);
+  }
+}
+.orb-drift {
+  animation: drift 9s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::selection {
+  background: var(--ochre);
+  color: var(--paper);
+}
+
+/* Refined scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bone);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bone-deep);
+  border: 2px solid var(--bone);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
 }
