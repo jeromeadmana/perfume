@@ -1,0 +1,12 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="orb" cx="38%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#f2d69c" />
+      <stop offset="45%" stop-color="#b98a4e" />
+      <stop offset="100%" stop-color="#5c3517" />
+    </radialGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="#17130d" />
+  <circle cx="16" cy="16" r="9.5" fill="url(#orb)" />
+  <circle cx="12.4" cy="11.8" r="2.3" fill="#ffffff" opacity="0.5" />
+</svg>
